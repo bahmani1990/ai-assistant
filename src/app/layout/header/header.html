@@ -1,0 +1,73 @@
+
+<header dir="rtl" class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-6">
+
+  <!-- عنوان و مسیر صفحه -->
+  <div class="flex flex-col gap-1">
+    <h1 class="text-lg font-bold text-slate-800">
+      داشبورد مدیریتی
+    </h1>
+
+    <div class="flex items-center gap-2 text-xs text-slate-500">
+      <span>خانه</span>
+      <span>/</span>
+      <span class="font-medium text-blue-600">داشبورد</span>
+    </div>
+  </div>
+
+  <!-- ابزارهای هدر -->
+  <div class="flex items-center gap-4">
+
+    <!-- جست‌وجو -->
+    <div class="relative">
+      <input
+        type="text"
+        placeholder="جست‌وجو در سامانه..."
+        class="w-64 rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-10 pl-4 text-sm outline-none transition focus:border-blue-500 focus:bg-white"
+      />
+
+      <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-xl text-slate-400">
+        search
+      </span>
+    </div>
+
+    <!-- اعلان‌ها -->
+    <button
+      type="button"
+      aria-label="اعلان‌ها"
+      class="relative flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100"
+    >
+      <span class="material-symbols-outlined text-2xl">
+        notifications
+      </span>
+
+      <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500"></span>
+    </button>
+
+    <div class="h-9 border-r border-slate-200"></div>
+
+    <!-- پروفایل کاربر -->
+    <div class="flex cursor-pointer items-center gap-3">
+
+      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
+        م
+      </div>
+
+      <div class="hidden sm:block">
+        <p class="text-sm font-semibold text-slate-800">
+          مدیر سامانه
+        </p>
+
+        <p class="text-xs text-slate-500">
+          مدیر سازمان
+        </p>
+      </div>
+
+      <span class="material-symbols-outlined text-slate-400">
+        keyboard_arrow_down
+      </span>
+
+    </div>
+
+  </div>
+
+</header>

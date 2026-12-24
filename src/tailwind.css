@@ -1,0 +1,9 @@
+/*
+ * Tailwind CSS Configuration
+ * این فایل نقطه ورود Tailwind CSS نسخه 4 است.
+ * دستورات و کلاس‌های Tailwind از طریق PostCSS پردازش می‌شوند
+ * و استایل‌های Utility آن در تمام کامپوننت‌های برنامه
+ * قابل استفاده خواهند بود.
+ */
+
+@import "tailwindcss";

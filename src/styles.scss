@@ -1,0 +1,117 @@
+
+
+/* Parastoo Regular */
+@font-face {
+  font-family: "Parastoo";
+  src: url("/fonts/parastoo/Parastoo.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Parastoo Bold */
+@font-face {
+  font-family: "Parastoo";
+  src: url("/fonts/parastoo/Parastoo-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Global Styles */
+html,
+body {
+  font-family: "Parastoo", sans-serif;
+  direction: rtl;
+}
+
+body {
+  margin: 0;
+}
+
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button,
+.mat-mdc-card,
+.mat-mdc-form-field,
+.mat-mdc-input-element,
+.mat-mdc-select,
+.mat-mdc-option,
+.mat-mdc-dialog-container {
+  font-family: 'Parastoo', sans-serif !important;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  display: inline-block;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Global Styles */
+:root {
+  --app-bg: #f4f7fb;
+  --surface: #ffffff;
+  --primary: #2457d6;
+  --primary-dark: #173b96;
+  --text-main: #17243b;
+  --text-muted: #8490a5;
+  --border-color: #e8edf5;
+  --sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Parastoo', sans-serif;
+  direction: rtl;
+  background: var(--app-bg);
+  color: var(--text-main);
+}
+
+body {
+  font-size: 14px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.subtitle {
+  font-weight: 600;
+}
+
+.description {
+  font-weight: 400;
+}
+
+.button {
+  font-weight: 500;
+}
