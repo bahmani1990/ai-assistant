@@ -188,6 +188,8 @@
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
+  max-height: 360px;
+  overflow-y: auto;
 }
 
 .points-panel-header {
@@ -226,6 +228,9 @@
   background: #fff;
   cursor: pointer;
   transition: 0.2s;
+    height: 260px;
+  display: flex;
+  flex-direction: column;
 
   &:hover {
     border-color: #93c5fd;
@@ -290,5 +295,40 @@
 
   small {
     font-size: 11px;
+  }
+}
+
+.points-panel {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.points-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.point-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.point-description {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1024px) {
+  .points-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .points-grid {
+    grid-template-columns: 1fr;
   }
 }
