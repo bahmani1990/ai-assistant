@@ -5,23 +5,20 @@ import {
   ViewChild,
   ElementRef,
   signal,
-  inject
+  inject,
 } from '@angular/core';
 import * as maplibregl from 'maplibre-gl';
 import { Map } from 'maplibre-gl';
 import { NotificationService } from '../../core/services/notification';
 
-
 @Component({
   selector: 'app-gis-map',
   imports: [],
   templateUrl: './gis-map.html',
-  styleUrl: './gis-map.scss'
+  styleUrl: './gis-map.scss',
 })
 export class GisMap implements AfterViewInit, OnDestroy {
-
   private notification = inject(NotificationService);
-
 
   @ViewChild('mapContainer')
   private mapContainer!: ElementRef<HTMLDivElement>;
@@ -30,149 +27,140 @@ export class GisMap implements AfterViewInit, OnDestroy {
 
   // اخرین نقطه  کلیک شده رو ذخیره میکنه
   selectedPoint = signal<{
-  latitude: number;
-  longitude: number;
-  title: string;
-  description: string;
-} | null>(null);
-
-//فهرست نقاط ثبت‌ شده
-  savedPoints = signal<
-  {
-    id: number;
     latitude: number;
     longitude: number;
     title: string;
     description: string;
-  }[]
->([]);
+  } | null>(null);
 
-editingPointId = signal<number | null>(null);
+  //فهرست نقاط ثبت‌ شده
+  savedPoints = signal<
+    {
+      id: number;
+      latitude: number;
+      longitude: number;
+      title: string;
+      description: string;
+    }[]
+  >([]);
+
+  editingPointId = signal<number | null>(null);
 
   ngAfterViewInit(): void {
-  this.map = new maplibregl.Map({
-    container: this.mapContainer.nativeElement,
+    this.map = new maplibregl.Map({
+      container: this.mapContainer.nativeElement,
 
-    style: 'https://tiles.openfreemap.org/styles/liberty',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
 
-    center: [51.6670, 32.6546],
+      center: [51.667, 32.6546],
 
-    zoom: 12
-  });
+      zoom: 12,
+    });
 
     this.map.on('load', () => {
-    console.log('Map loaded successfully');
-  });
+      console.log('Map loaded successfully');
+    });
 
-  this.map.on('error', (event) => {
-    console.error('Map error:', event);
-  });
+    this.map.on('error', (event) => {
+      console.error('Map error:', event);
+    });
 
- this.map.on('click', (event) => {
-  const longitude = event.lngLat.lng;
-  const latitude = event.lngLat.lat;
-this.editingPointId.set(null);
- this.selectedPoint.set({
-  latitude,
-  longitude,
-  title: '',
-  description: ''
-});
+    this.map.on('click', (event) => {
+      const longitude = event.lngLat.lng;
+      const latitude = event.lngLat.lat;
+      this.editingPointId.set(null);
+      this.selectedPoint.set({
+        latitude,
+        longitude,
+        title: '',
+        description: '',
+      });
 
-  const marker = new maplibregl.Marker({
-    color: '#2563eb'
-  })
-    .setLngLat([longitude, latitude])
-    .addTo(this.map!);
+      const marker = new maplibregl.Marker({
+        color: '#2563eb',
+      })
+        .setLngLat([longitude, latitude])
+        .addTo(this.map!);
 
-  this.markers.push(marker);
+      this.markers.push(marker);
 
-  console.log('مختصات:', latitude, longitude);
-  console.log('اخرین نقطه  کلیک شده:', this.selectedPoint());
-});
-}
-
-public updatePoint(
-  field: 'title' | 'description',
-  value: string
-): void {
-  this.selectedPoint.update(point => {
-    if (!point) return null;
-
-    return {
-      ...point,
-      [field]: value
-    };
-  });
-}
-
-public savePoint(): void {
-  const point = this.selectedPoint();
-
-  if (!point) return;
-this.goToPoint(point.latitude, point.longitude);
-  if (!point.title.trim()) {
-    this.notification.warning('لطفاً عنوان نقطه را وارد کنید.');
-    return;
+      console.log('مختصات:', latitude, longitude);
+      console.log('اخرین نقطه  کلیک شده:', this.selectedPoint());
+    });
   }
 
-  const editingId = this.editingPointId();
+  public updatePoint(field: 'title' | 'description', value: string): void {
+    this.selectedPoint.update((point) => {
+      if (!point) return null;
 
-  if (editingId !== null) {
-    this.savedPoints.update(points =>
-      points.map(p =>
-        p.id === editingId
-          ? { ...p, ...point }
-          : p
-      )
-    );
-
-    this.editingPointId.set(null);
-
-    this.notification.success('اطلاعات نقطه با موفقیت ویرایش شد.');
-  } else {
-    this.savedPoints.update(points => [
-      ...points,
-      {
-        id: Date.now(),
-        ...point
-      }
-    ]);
-
-    this.notification.success('نقطه با موفقیت ثبت شد.');
+      return {
+        ...point,
+        [field]: value,
+      };
+    });
   }
 
-  this.selectedPoint.set(null);
-}
+  public savePoint(): void {
+    const point = this.selectedPoint();
 
-public goToPoint(latitude: number, longitude: number): void {
-  this.map?.flyTo({
-    center: [longitude, latitude],
-    zoom: 16,
-    essential: true
-  });
-}
+    if (!point) return;
+    this.goToPoint(point.latitude, point.longitude);
+    if (!point.title.trim()) {
+      this.notification.warning('لطفاً عنوان نقطه را وارد کنید.');
+      return;
+    }
 
-public deletePoint(id: number): void {
-  this.savedPoints.update(points =>
-    points.filter(point => point.id !== id)
-  );
-}
+    const editingId = this.editingPointId();
 
-public editPoint(id: number): void {
-  const point = this.savedPoints().find(p => p.id === id);
+    if (editingId !== null) {
+      this.savedPoints.update((points) =>
+        points.map((p) => (p.id === editingId ? { ...p, ...point } : p)),
+      );
 
-  if (!point) return;
+      this.editingPointId.set(null);
 
-  this.editingPointId.set(id);
+      this.notification.success('اطلاعات نقطه با موفقیت ویرایش شد.');
+    } else {
+      this.savedPoints.update((points) => [
+        ...points,
+        {
+          id: Date.now(),
+          ...point,
+        },
+      ]);
 
-  this.selectedPoint.set({
-    latitude: point.latitude,
-    longitude: point.longitude,
-    title: point.title,
-    description: point.description
-  });
-}
+      this.notification.success('نقطه با موفقیت ثبت شد.');
+    }
+
+    this.selectedPoint.set(null);
+  }
+
+  public goToPoint(latitude: number, longitude: number): void {
+    this.map?.flyTo({
+      center: [longitude, latitude],
+      zoom: 16,
+      essential: true,
+    });
+  }
+
+  public deletePoint(id: number): void {
+    this.savedPoints.update((points) => points.filter((point) => point.id !== id));
+  }
+
+  public editPoint(id: number): void {
+    const point = this.savedPoints().find((p) => p.id === id);
+
+    if (!point) return;
+
+    this.editingPointId.set(id);
+
+    this.selectedPoint.set({
+      latitude: point.latitude,
+      longitude: point.longitude,
+      title: point.title,
+      description: point.description,
+    });
+  }
   ngOnDestroy(): void {
     this.map?.remove();
   }

@@ -67,8 +67,8 @@
       <span class="points-count"> {{ savedPoints().length }} نقطه </span>
     </div>
 
-    @for (point of savedPoints(); track point.id) {
-      <div class="points-grid">
+    <div [class.points-grid]="savedPoints().length > 0">
+      @for (point of savedPoints(); track point.id) {
         <div class="point-item" (click)="goToPoint(point.latitude, point.longitude)">
           <!-- <h4 class="font-semibold text-slate-800"> -->
           <h4 [title]="point.title" class="point-title">
@@ -104,13 +104,13 @@
             </button>
           </div>
         </div>
-      </div>
-    } @empty {
-      <div class="empty-points">
-        <span class="material-symbols-outlined">location_off</span>
-        <p>هنوز نقطه‌ای ثبت نشده است.</p>
-        <small>برای ثبت نقطه، روی محل موردنظر در نقشه کلیک کنید.</small>
-      </div>
-    }
+      } @empty {
+        <div class="empty-points">
+          <span class="material-symbols-outlined">location_off</span>
+          <p>هنوز نقطه‌ای ثبت نشده است.</p>
+          <small>برای ثبت نقطه، روی محل موردنظر در نقشه کلیک کنید.</small>
+        </div>
+      }
+    </div>
   </div>
 </div>
