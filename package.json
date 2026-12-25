@@ -23,6 +23,7 @@
     "@fontsource/material-symbols-outlined": "^5.3.13",
     "@tailwindcss/postcss": "^4.3.5",
     "chart.js": "^4.6.3",
+    "maplibre-gl": "^6.23.1",
     "postcss": "^8.5.35",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.3.5",
