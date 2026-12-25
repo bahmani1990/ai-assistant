@@ -8,7 +8,124 @@
   </div>
 
   <div class="map-wrapper">
-    <div #mapContainer class="map-container"></div>
+
+  <div #mapContainer class="map-container"></div>
+
+ @if (selectedPoint(); as point) {
+  <div class="point-form-card" dir="rtl">
+
+    <div class="point-form-header">
+      <h3>
+        {{ editingPointId() !== null ? 'ویرایش نقطه' : 'ثبت نقطه جدید' }}
+      </h3>
+
+      <button
+        type="button"
+        class="close-button"
+        (click)="selectedPoint.set(null); editingPointId.set(null)"
+        aria-label="بستن فرم"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="form-field">
+      <label>عنوان نقطه</label>
+      <input
+        type="text"
+        placeholder="مثلاً پروژه احداث پل"
+        [value]="point.title"
+        (input)="updatePoint('title', $any($event.target).value)"
+      />
+    </div>
+
+    <div class="form-field">
+      <label>توضیحات</label>
+      <textarea
+        placeholder="توضیحات مربوط به این نقطه..."
+        [value]="point.description"
+        (input)="updatePoint('description', $any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <div class="coordinates">
+      <p>عرض جغرافیایی: {{ point.latitude }}</p>
+      <p>طول جغرافیایی: {{ point.longitude }}</p>
+    </div>
+
+    <button
+      type="button"
+      class="save-button"
+      (click)="savePoint()"
+    >
+      {{ editingPointId() !== null ? 'ذخیره تغییرات' : 'ثبت نقطه' }}
+    </button>
+
   </div>
+}
+
+</div>
+
+<div class="points-panel" dir="rtl">
+ <div class="points-panel-header">
+  <div>
+    <h3>نقاط ثبت‌شده</h3>
+    <p>مدیریت موقعیت‌های ثبت‌شده روی نقشه</p>
+  </div>
+
+  <span class="points-count">
+    {{ savedPoints().length }} نقطه
+  </span>
+</div>
+
+  @for (point of savedPoints(); track point.id) {
+   <div
+  class="point-item"
+  (click)="goToPoint(point.latitude, point.longitude)"
+>
+      <h4 class="font-semibold text-slate-800">
+        {{ point.title }}
+      </h4>
+
+      <p class="mt-2 text-sm text-slate-500">
+        عرض جغرافیایی: {{ point.latitude }}
+      </p>
+
+      <p class="text-sm text-slate-500">
+        طول جغرافیایی: {{ point.longitude }}
+      </p>
+
+      <p class="mt-2 text-sm text-slate-600">
+        {{ point.description }}
+      </p>
+      <div class="mt-3 flex justify-end">
+ <button
+  type="button"
+  aria-label="حذف نقطه"
+  title="حذف نقطه"
+  class="action-button delete"
+  (click)="$event.stopPropagation(); deletePoint(point.id)"
+>
+  <span class="material-symbols-outlined">delete</span>
+</button>
+<button
+  type="button"
+  aria-label="ویرایش نقطه"
+  title="ویرایش نقطه"
+class="action-button edit"
+  (click)="$event.stopPropagation(); editPoint(point.id)"
+>
+  <span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+    </div>
+  } @empty {
+    <div class="empty-points">
+  <span class="material-symbols-outlined">location_off</span>
+  <p>هنوز نقطه‌ای ثبت نشده است.</p>
+  <small>برای ثبت نقطه، روی محل موردنظر در نقشه کلیک کنید.</small>
+</div>
+  }
+</div>
 
 </div>
